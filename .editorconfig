@@ -1,0 +1,18 @@
+root = true
+
+# ตั้งค่าพื้นฐานสำหรับทุกไฟล์ในโปรเจกต์
+[*]
+indent_style = space
+indent_size = 4
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+end_of_line = lf
+
+# ตั้งค่าเฉพาะไฟล์ฝั่ง Web/Config ที่นิยมใช้ 2 spaces
+[*.{js,ts,jsx,tsx,json,yml,yaml,html,css}]
+indent_size = 2
+
+# ตอกย้ำสำหรับ Java และ XML ให้ใช้ 4 spaces (ตามมาตรฐาน Spring/Google)
+[*.{java,xml}]
+indent_size = 4
