@@ -33,4 +33,10 @@ public abstract class Character {
     public void healFull() {
         this.hp = this.maxHp;
     }
+
+    public void heal(int amount) {
+        // ใช้ Math.min เพื่อป้องกันไม่ให้เลือดทะลุหลอด (Max HP)
+        this.hp = Math.min(this.maxHp, this.hp + amount);
+        System.out.println("💚 ฟื้นฟู HP " + amount + " หน่วย! (HP: " + this.hp + "/" + this.maxHp + ")");
+    }
 }

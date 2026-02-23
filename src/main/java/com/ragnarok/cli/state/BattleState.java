@@ -6,7 +6,6 @@ import com.ragnarok.cli.model.Monster;
 import com.ragnarok.cli.model.Player;
 import com.ragnarok.cli.service.CombatService;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class BattleState implements GameState {
@@ -22,20 +21,8 @@ public class BattleState implements GameState {
         this.player = GameContext.getInstance().getCurrentPlayer();
         this.combatService = new CombatService(); // เรียกใช้ Service
 
-        // เมื่อเข้าสู่ State นี้ ให้สุ่มมอนสเตอร์ขึ้นมา 1 ตัวทันที
-        this.monster = spawnMonster();
+        this.monster = com.ragnarok.cli.factory.MonsterFactory.spawnRandomMonster();
         System.out.println("\n⚠️ อันตราย! คุณพบ [" + monster.getName() + "] ปรากฏตัวขึ้น!");
-    }
-
-    // ลอจิกการสุ่มมอนสเตอร์ (อนาคตสามารถแยกเป็น MonsterFactory ได้เพื่อความ
-    // Scalable)
-    private Monster spawnMonster() {
-        Random rand = new Random();
-        if (rand.nextBoolean()) {
-            return new Monster("Poring", 1, 30, 2, 10); // name, level, hp, str, dropExp
-        } else {
-            return new Monster("Fabre", 2, 40, 3, 15);
-        }
     }
 
     @Override
@@ -46,6 +33,10 @@ public class BattleState implements GameState {
         System.out.println("--------------------------");
         System.out.println("[1] 🗡️ โจมตี (Attack)");
         System.out.println("[2] 🏃 หนี (Flee)");
+
+        // 🌟 เพิ่มการเช็กจำนวน Red Potion เพื่อโชว์ให้ผู้เล่นเห็น
+        int potionCount = player.getInventory().getOrDefault("Red Potion", 0);
+        System.out.println("[3] 🧪 ใช้ Red Potion (มี: " + potionCount + " ขวด) - ฟื้นฟู 50 HP");
         System.out.print("เลือกการกระทำ: ");
     }
 
@@ -55,17 +46,31 @@ public class BattleState implements GameState {
 
         switch (input) {
             case "1":
-                // 1. ผู้เล่นโจมตีก่อน
                 combatService.executeAttack(player, monster);
-
-                // 2. ถ้ามอนสเตอร์ยังไม่ตาย ให้มันโจมตีสวนกลับ (Turn-based)
                 if (!monster.isDead()) {
                     combatService.executeAttack(monster, player);
                 }
                 break;
             case "2":
                 System.out.println("\n💨 คุณวิ่งหนีกลับเมืองอย่างสุดชีวิต!");
-                manager.changeState(new TownState(manager)); // เปลี่ยนฉากกลับเมือง
+                manager.changeState(new TownState(manager));
+                break;
+            case "3":
+                // 🌟 ลอจิกการใช้ Red Potion
+                if (player.hasItem("Red Potion", 1)) {
+                    System.out.println("\n🧪 คุณดื่ม Red Potion!");
+                    player.consumeItem("Red Potion", 1);
+                    player.heal(50); // ฮีล 50 เลือด
+
+                    // เมื่อเราเสียเทิร์นกินยา มอนสเตอร์จะได้โจมตีฟรี 1 ครั้ง!
+                    if (!monster.isDead()) {
+                        System.out.println("⚠️ มอนสเตอร์ฉวยโอกาสโจมตีตอนคุณกำลังกินยา!");
+                        combatService.executeAttack(monster, player);
+                    }
+                } else {
+                    // ถ้ากดยาแต่ไม่มีของ เราจะไม่ให้เสียเทิร์น (แฟร์กับผู้เล่น)
+                    System.out.println("\n❌ คุณไม่มี Red Potion ในกระเป๋าเลย! (ไม่เสียเทิร์น)");
+                }
                 break;
             default:
                 System.out.println("\n⚠️ คำสั่งไม่ถูกต้อง");
@@ -76,12 +81,19 @@ public class BattleState implements GameState {
     public void update() {
         // อัปเดตสถานะหลังจากการปะทะใน handleInput() จบลง
         if (monster.isDead()) {
-            System.out.println("\n🎉 คุณเอาชนะ [" + monster.getName() + "] ได้!");
-
-            // 🌟 แจก EXP ให้ผู้เล่น
+            System.out.println("\n💀 คุณเอาชนะ [" + monster.getName() + "] ได้!");
             player.gainExp(monster.getDropExp());
 
-            System.out.println("เดินทางกลับเมือง...");
+            // --- ลอจิกสุ่มดรอปไอเทม (RNG) ---
+            double roll = Math.random(); // สุ่มเลข 0.0 ถึง 1.0
+            if (roll <= monster.getDropChance()) {
+                player.obtainItem(monster.getDropItem(), 1);
+            } else {
+                System.out.println("💨 ไม่พบไอเทมดรอปจากมอนสเตอร์ตัวนี้");
+            }
+            // -----------------------------
+
+            System.out.println("\nเดินทางกลับเมือง...");
             manager.changeState(new TownState(manager));
 
         } else if (player.isDead()) {

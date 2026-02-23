@@ -22,13 +22,17 @@ public class TownState implements GameState {
     public void render() {
         System.out.println("\n======================================");
         System.out.println("🏰 ยินดีต้อนรับสู่เมือง Prontera 🏰");
-        System.out.println("ผู้เล่น: " + player.getName() + " | LV: " + player.getLevel());
+        // อัปเดตบรรทัดนี้ให้โชว์ STR จากอาวุธด้วย
+        System.out.println("ผู้เล่น: " + player.getName() + " | LV: " + player.getLevel() + " | Zeny: "
+                + player.getZeny() + "z | STRรวม: " + player.getStr());
         System.out.println("HP: " + player.getHp() + "/" + player.getMaxHp());
         System.out.println("======================================");
         System.out.println("[1] 🛏️ ไปคุยกับ Kafra (ฟื้นฟู HP)");
-        System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field (หน้าเมือง)");
-        System.out.println("[3] ❌ ออกจากเกม");
-        System.out.print("เลือกคำสั่งของคุณ (1-3): ");
+        System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field");
+        System.out.println("[3] 🎒 เปิดกระเป๋า (Inventory)");
+        System.out.println("[4] 🏪 ไปร้านค้า (Item Shop)"); // 🌟 เพิ่มเมนูร้านค้า
+        System.out.println("[5] ❌ ออกจากเกม");
+        System.out.print("เลือกคำสั่งของคุณ (1-5): ");
     }
 
     @Override
@@ -37,7 +41,7 @@ public class TownState implements GameState {
 
         switch (input) {
             case "1":
-                System.out.println("\n[Kafra]: ยินดีต้อนรับค่ะ เราได้ฟื้นฟูบาดแผลให้คุณเรียบร้อยแล้ว!");
+                System.out.println("\n[Kafra]: ยินดีต้อนรับค่ะ ฟื้นฟูบาดแผลเรียบร้อยแล้ว!");
                 player.healFull();
                 break;
             case "2":
@@ -45,11 +49,27 @@ public class TownState implements GameState {
                 manager.changeState(new BattleState(manager));
                 break;
             case "3":
+                // 🌟 ลอจิกเปิดกระเป๋า
+                System.out.println("\n--- 🎒 กระเป๋าของฉัน ---");
+                if (player.getInventory().isEmpty()) {
+                    System.out.println("กระเป๋าว่างเปล่า ไม่มีไอเทมเลย");
+                } else {
+                    player.getInventory().forEach((item, amount) -> {
+                        System.out.println("- " + item + " : " + amount + " ea");
+                    });
+                }
+                System.out.println("-----------------------");
+                break;
+            case "4":
+                System.out.println("\nเดินเข้าร้านค้า...");
+                manager.changeState(new ShopState(manager)); // 🌟 สลับฉากไปร้านค้า
+                break;
+            case "5":
                 System.out.println("\n[Kafra]: ไว้พบกันใหม่นะคะ!");
                 manager.quitGame();
                 break;
             default:
-                System.out.println("\n⚠️ คำสั่งไม่ถูกต้อง กรุณาเลือก 1-3");
+                System.out.println("\n⚠️ คำสั่งไม่ถูกต้อง กรุณาเลือก 1-5");
         }
     }
 

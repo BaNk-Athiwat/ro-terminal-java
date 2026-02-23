@@ -1,5 +1,8 @@
 package com.ragnarok.cli.model;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -8,14 +11,22 @@ import lombok.Setter;
 public class Player extends Character {
     private int exp;
     private int maxExp;
-
-    // 1. กำหนดค่าคงที่ (Constant) สำหรับ Max Level
     private static final int MAX_LEVEL = 99;
+    private int zeny;
+    private Map<String, Integer> inventory;
+    private String equippedWeapon;
+    private int weaponStr;
 
     public Player(String name) {
         super(name, 1, 150, 5);
         this.exp = 0;
         this.maxExp = 100;
+        this.zeny = 0;
+        this.inventory = new HashMap<>(); // เริ่มต้นกระเป๋าว่างเปล่า
+
+        // อาวุธเริ่มต้น
+        this.equippedWeapon = "มือเปล่า";
+        this.weaponStr = 0;
     }
 
     // 2. ปรับปรุงลอจิกรับ EXP เพื่อดักจับเลเวลตัน
@@ -52,4 +63,43 @@ public class Player extends Character {
         System.out.println("\n🎉 LEVEL UP! [" + this.name + "] เลเวลอัปเป็น " + this.level + "!");
         System.out.println("💪 STR เพิ่มเป็น " + this.str + " | ❤️ Max HP เพิ่มเป็น " + this.maxHp);
     }
+
+    // 🌟 การ Override เพื่อให้ Service ดึงค่า STR รวมไปคำนวณดาเมจได้เลย
+    @Override
+    public int getStr() {
+        return super.getStr() + this.weaponStr;
+    }
+
+    public void equipWeapon(String weaponName, int bonusStr) {
+        this.equippedWeapon = weaponName;
+        this.weaponStr = bonusStr;
+        System.out.println("\n🗡️ สวมใส่ [" + weaponName + "] เรียบร้อยแล้ว! (พลังโจมตีรวม: " + getStr() + ")");
+    }
+
+    // ฟังก์ชันรับไอเทม
+    public void obtainItem(String itemName, int amount) {
+        // getOrDefault คือการเช็กว่ามีไอเทมนี้หรือยัง
+        // ถ้าไม่มีให้เริ่มที่ 0 แล้วบวก amount
+        int currentAmount = inventory.getOrDefault(itemName, 0);
+        inventory.put(itemName, currentAmount + amount);
+        System.out.println("\n🎁 ได้รับไอเทม: [" + itemName + "] x" + amount);
+    }
+
+    // เช็กว่ามีไอเทมในกระเป๋าพอไหม
+    public boolean hasItem(String itemName, int amount) {
+        return inventory.getOrDefault(itemName, 0) >= amount;
+    }
+
+    // ใช้ไอเทมและหักออกจากกระเป๋า
+    public void consumeItem(String itemName, int amount) {
+        if (hasItem(itemName, amount)) {
+            int currentAmount = inventory.get(itemName);
+            if (currentAmount == amount) {
+                inventory.remove(itemName); // ถ้าใช้หมดพอดี ให้ลบชื่อออกจากกระเป๋าเลย
+            } else {
+                inventory.put(itemName, currentAmount - amount); // ถ้าเหลือ ก็อัปเดตตัวเลข
+            }
+        }
+    }
+
 }

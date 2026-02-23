@@ -34,7 +34,7 @@ public class LoadingState implements GameState {
             bar.append(i).append("%");
             System.out.print("\r" + bar.toString());
             try {
-                Thread.sleep(50); // หน่วงเวลา 0.1 วินาทีต่อ 1 บล็อก
+                Thread.sleep(30); // หน่วงเวลา 0.1 วินาทีต่อ 1 บล็อก
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
