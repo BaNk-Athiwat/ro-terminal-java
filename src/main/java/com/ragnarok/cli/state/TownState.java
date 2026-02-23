@@ -20,13 +20,15 @@ public class TownState implements GameState {
 
     @Override
     public void render() {
-        System.out.println("\n======================================");
+        System.out.println("\n===========================================");
         System.out.println("🏰 ยินดีต้อนรับสู่เมือง Prontera 🏰");
         // อัปเดตบรรทัดนี้ให้โชว์ STR จากอาวุธด้วย
-        System.out.println("ผู้เล่น: " + player.getName() + " | LV: " + player.getLevel() + " | Zeny: "
+        System.out.println("ผู้เล่น: " + player.getName() +
+                " | LV: " + player.getLevel() + " (" + player.getExp() + "/" + player.getMaxExp()
+                + ") | Zeny: "
                 + player.getZeny() + "z | STRรวม: " + player.getStr());
         System.out.println("HP: " + player.getHp() + "/" + player.getMaxHp());
-        System.out.println("======================================");
+        System.out.println("===========================================");
         System.out.println("[1] 🛏️ ไปคุยกับ Kafra (ฟื้นฟู HP)");
         System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field");
         System.out.println("[3] 🎒 เปิดกระเป๋า (Inventory)");
@@ -45,8 +47,9 @@ public class TownState implements GameState {
                 player.healFull();
                 break;
             case "2":
-                System.out.println("\nกำลังเดินทางไปสู่ Field...");
-                manager.changeState(new BattleState(manager));
+                // 🌟 เปลี่ยน State ไปที่ MapSelectionState แทน BattleState
+                System.out.println("\nเปิดแผนที่โลก...");
+                manager.changeState(new MapSelectionState(manager));
                 break;
             case "3":
                 // 🌟 ลอจิกเปิดกระเป๋า

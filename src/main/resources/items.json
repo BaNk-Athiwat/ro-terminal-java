@@ -1,0 +1,13 @@
+[
+  { "name": "Jellopy", "type": "JUNK", "price": 3, "effectValue": 0 },
+  { "name": "Fluff", "type": "JUNK", "price": 5, "effectValue": 0 },
+  { "name": "Clover", "type": "JUNK", "price": 10, "effectValue": 0 },
+  {
+    "name": "Red Potion",
+    "type": "CONSUMABLE",
+    "price": 50,
+    "effectValue": 50
+  },
+  { "name": "Knife", "type": "WEAPON", "price": 150, "effectValue": 10 },
+  { "name": "Sword", "type": "WEAPON", "price": 500, "effectValue": 30 }
+]

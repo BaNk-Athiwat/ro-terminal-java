@@ -2,6 +2,8 @@ package com.ragnarok.cli.state;
 
 import com.ragnarok.cli.engine.GameContext;
 import com.ragnarok.cli.engine.GameManager;
+import com.ragnarok.cli.factory.MonsterFactory;
+import com.ragnarok.cli.model.GameMap;
 import com.ragnarok.cli.model.Monster;
 import com.ragnarok.cli.model.Player;
 import com.ragnarok.cli.service.CombatService;
@@ -15,13 +17,13 @@ public class BattleState implements GameState {
     private final Monster monster;
     private final CombatService combatService;
 
-    public BattleState(GameManager manager) {
+    public BattleState(GameManager manager, GameMap currentMap) {
         this.manager = manager;
         this.scanner = new Scanner(System.in);
         this.player = GameContext.getInstance().getCurrentPlayer();
         this.combatService = new CombatService(); // เรียกใช้ Service
 
-        this.monster = com.ragnarok.cli.factory.MonsterFactory.spawnRandomMonster();
+        this.monster = MonsterFactory.spawnMonsterFromMap(currentMap);
         System.out.println("\n⚠️ อันตราย! คุณพบ [" + monster.getName() + "] ปรากฏตัวขึ้น!");
     }
 

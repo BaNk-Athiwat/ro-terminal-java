@@ -1,36 +1,43 @@
 package com.ragnarok.cli.factory;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ragnarok.cli.model.Item;
+
+import java.io.InputStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.List; // 🌟 อย่าลืม import
-import java.util.ArrayList; // 🌟 อย่าลืม import
+import java.util.ArrayList;
 
 public class ItemFactory {
     private static final Map<String, Item> ITEM_DATABASE = new HashMap<>();
 
     static {
-        // JUNK
-        ITEM_DATABASE.put("Jellopy", new Item("Jellopy", "JUNK", 3, 0));
-        ITEM_DATABASE.put("Fluff", new Item("Fluff", "JUNK", 5, 0));
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            // 🌟 อ่านไฟล์จาก resources
+            InputStream is = ItemFactory.class.getResourceAsStream("/items.json");
+            List<Item> items = mapper.readValue(is, new TypeReference<List<Item>>() {
+            });
 
-        // CONSUMABLE
-        ITEM_DATABASE.put("Red Potion", new Item("Red Potion", "CONSUMABLE", 50, 50));
-
-        // WEAPON
-        ITEM_DATABASE.put("Knife", new Item("Knife", "WEAPON", 150, 10));
-        ITEM_DATABASE.put("Sword", new Item("Sword", "WEAPON", 500, 30));
+            for (Item item : items) {
+                ITEM_DATABASE.put(item.getName(), item);
+            }
+            System.out.println("✅ Loaded Items Database successfully.");
+        } catch (Exception e) {
+            System.err.println("❌ Failed to load items.json");
+            e.printStackTrace();
+        }
     }
 
     public static Item getItem(String name) {
         return ITEM_DATABASE.get(name);
     }
 
-    // 🌟 สิ่งที่เพิ่มเข้ามา: ดึงเฉพาะของที่ขายได้ในร้านค้า
     public static List<Item> getShopItems() {
         List<Item> shopItems = new ArrayList<>();
         for (Item item : ITEM_DATABASE.values()) {
-            // กรองเอาเฉพาะยาและอาวุธ
             if ("CONSUMABLE".equals(item.getType()) || "WEAPON".equals(item.getType())) {
                 shopItems.add(item);
             }

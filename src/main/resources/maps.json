@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Prontera Field (ทุ่งหญ้าหน้าเมือง)",
+    "minLevel": 1,
+    "spawnList": ["Poring", "Fabre", "Lunatic"]
+  },
+  {
+    "id": 2,
+    "name": "Payon Cave (ถ้ำพาย่อน ชั้น 1)",
+    "minLevel": 5,
+    "spawnList": ["Spore", "Poring"]
+  }
+]

@@ -9,7 +9,7 @@ public class CombatService {
         int damage = attacker.getStr() * 2;
 
         System.out.println(
-                "⚔️ [" + attacker.getName() + "] โจมตีใส่ [" + defender.getName() + "] โดนดาเมจ " + damage + "!");
+                "\n⚔️ [" + attacker.getName() + "] โจมตีใส่ [" + defender.getName() + "] โดนดาเมจ " + damage + "!");
 
         // 2. หักเลือด
         defender.takeDamage(damage);

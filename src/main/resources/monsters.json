@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Poring",
+    "level": 1,
+    "maxHp": 30,
+    "str": 2,
+    "dropExp": 10,
+    "dropItem": "Jellopy",
+    "dropChance": 0.7
+  },
+  {
+    "name": "Fabre",
+    "level": 2,
+    "maxHp": 40,
+    "str": 3,
+    "dropExp": 15,
+    "dropItem": "Fluff",
+    "dropChance": 0.5
+  },
+  {
+    "name": "Lunatic",
+    "level": 3,
+    "maxHp": 50,
+    "str": 4,
+    "dropExp": 25,
+    "dropItem": "Clover",
+    "dropChance": 0.4
+  },
+  {
+    "name": "Spore",
+    "level": 5,
+    "maxHp": 100,
+    "str": 8,
+    "dropExp": 50,
+    "dropItem": "Red Potion",
+    "dropChance": 0.1
+  }
+]
