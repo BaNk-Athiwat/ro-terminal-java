@@ -1,0 +1,50 @@
+[
+  {
+    "id": "NOVICE",
+    "name": "Novice",
+    "bonusStr": 0,
+    "bonusAgi": 0,
+    "bonusVit": 0,
+    "bonusInt": 0,
+    "bonusDex": 0,
+    "bonusLuk": 0,
+    "bonusHp": 0,
+    "bonusSp": 0
+  },
+  {
+    "id": "SWORDMAN",
+    "name": "Swordman",
+    "bonusStr": 5,
+    "bonusAgi": 2,
+    "bonusVit": 5,
+    "bonusInt": 0,
+    "bonusDex": 3,
+    "bonusLuk": 0,
+    "bonusHp": 200,
+    "bonusSp": 20
+  },
+  {
+    "id": "THIEF",
+    "name": "Thief",
+    "bonusStr": 4,
+    "bonusAgi": 5,
+    "bonusVit": 2,
+    "bonusInt": 0,
+    "bonusDex": 4,
+    "bonusLuk": 3,
+    "bonusHp": 100,
+    "bonusSp": 30
+  },
+  {
+    "id": "MAGE",
+    "name": "Mage",
+    "bonusStr": 0,
+    "bonusAgi": 1,
+    "bonusVit": 1,
+    "bonusInt": 6,
+    "bonusDex": 4,
+    "bonusLuk": 0,
+    "bonusHp": 50,
+    "bonusSp": 100
+  }
+]

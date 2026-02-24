@@ -79,6 +79,35 @@ public class BattleState implements GameState {
                     System.out.println("\n❌ คุณไม่มี Red Potion ในกระเป๋าเลย! (ไม่เสียเทิร์น)");
                 }
                 break;
+            case "4": // 🌟 ลอจิกกิน Blue Potion
+                if (player.hasItem("Blue Potion", 1)) {
+                    System.out.println("\n💙 คุณดื่ม Blue Potion!");
+                    player.consumeItem("Blue Potion", 1);
+                    player.healSp(30); // ฟื้นฟู 30 SP
+
+                    if (!monster.isDead()) {
+                        System.out.println("⚠️ มอนสเตอร์ฉวยโอกาสโจมตีตอนคุณกำลังกินยา!");
+                        combatService.executeAttack(monster, player);
+                    }
+                } else {
+                    System.out.println("\n❌ คุณไม่มี Blue Potion ในกระเป๋าเลย! (ไม่เสียเทิร์น)");
+                }
+                break;
+
+            case "5": // 🌟 ลอจิกกดใช้สกิล Bash
+                // เช็กว่ามี SP พอไหม (consumeSp จะหัก SP ให้เลยถ้ามีพอ)
+                if (player.consumeSp(10)) {
+                    combatService.executeSkill(player, monster, "Bash");
+
+                    // มอนสเตอร์สวนกลับถ้ายังไม่ตาย
+                    if (!monster.isDead()) {
+                        combatService.executeAttack(monster, player);
+                    }
+                } else {
+                    // ถ้า SP ไม่พอ จะไม่เสียเทิร์น
+                    System.out.println("\n❌ SP ของคุณไม่พอสำหรับการใช้สกิล Bash! (ต้องการ 10 SP)");
+                }
+                break;
             default:
                 System.out.println("\n⚠️ คำสั่งไม่ถูกต้อง");
         }

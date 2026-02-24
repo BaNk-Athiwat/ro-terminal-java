@@ -11,7 +11,7 @@ public class CombatService {
 
         // --- 1. ระบบแม่นยำและหลบหลีก (Hit & Flee) ---
         // สูตรพื้นฐาน: โอกาสโดน 80% + (DEX โจมตี) - (AGI ป้องกัน)
-        int hitChance = 80 + attacker.getDex() - defender.getAgi();
+        int hitChance = 80 + attacker.getTotalDex() - defender.getTotalAgi();
         hitChance = Math.max(5, Math.min(100, hitChance)); // บังคับให้โอกาสโดนอยู่ระหว่าง 5% ถึง 100%
 
         int hitRoll = rand.nextInt(100) + 1; // ทอยเต๋า 1-100
@@ -22,19 +22,19 @@ public class CombatService {
 
         // --- 2. ระบบคริติคอล (Critical) ---
         // โอกาสคริติคอลพื้นฐาน 1% + (LUK / 3)
-        int critChance = 1 + (attacker.getLuk() / 3);
+        int critChance = 1 + (attacker.getTotalLuk() / 3);
         boolean isCrit = (rand.nextInt(100) + 1) <= critChance;
 
         // --- 3. คำนวณพลังโจมตี (STR & DEX) ---
         // ดาเมจแกว่งระหว่าง Min (ช่วยโดย DEX) ถึง Max (STR ล้วน)
-        int minDamage = Math.max(1, (attacker.getStr() / 2) + (attacker.getDex() / 4));
-        int maxDamage = Math.max(2, attacker.getStr() + (attacker.getStr() / 2));
+        int minDamage = Math.max(1, (attacker.getTotalStr() / 2) + (attacker.getTotalDex() / 4));
+        int maxDamage = Math.max(2, attacker.getTotalStr() + (attacker.getTotalStr() / 2));
 
         // สุ่มดาเมจที่ทำได้ในรอบนี้
         int rawDamage = minDamage + rand.nextInt(maxDamage - minDamage + 1);
 
         // --- 4. คำนวณพลังป้องกัน (VIT) ---
-        int defense = defender.getVit() / 2;
+        int defense = defender.getTotalVit() / 2;
         int finalDamage;
 
         if (isCrit) {
@@ -56,11 +56,11 @@ public class CombatService {
             System.out.println("\n💥 [" + attacker.getName() + "] รวบรวมพลังและใช้สกิล [Bash] อย่างรุนแรง!");
 
             // Bash: โจมตีแม่นยำ 100% (ไม่มีโอกาส MISS) และดาเมจ x1.5 ของ Max Damage
-            int maxDamage = Math.max(2, attacker.getStr() + (attacker.getStr() / 2));
+            int maxDamage = Math.max(2, attacker.getTotalStr() + (attacker.getTotalStr() / 2));
             int rawDamage = (int) (maxDamage * 1.5);
 
             // เจาะเกราะ (หักลบพลังป้องกันศัตรูน้อยลง)
-            int defense = defender.getVit() / 4;
+            int defense = defender.getTotalVit() / 4;
             int finalDamage = Math.max(1, rawDamage - defense);
 
             System.out.println("🗡️ Bash เข้าเป้าอย่างจัง! ทำดาเมจ [" + finalDamage + "] หน่วย!");

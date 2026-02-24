@@ -3,6 +3,8 @@ package com.ragnarok.cli.model;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.ragnarok.cli.factory.JobFactory;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,6 +19,7 @@ public class Player extends Character {
     private String equippedWeapon;
     private int weaponStr;
     private int statusPoint;
+    private JobClass jobClass;
 
     public Player(String name) {
         super(name, 1, 150, 5);
@@ -29,6 +32,47 @@ public class Player extends Character {
         this.weaponStr = 0;
         this.maxSp = 30 + (this.intStat * 5);
         this.sp = this.maxSp;
+        this.jobClass = JobFactory.getJob("NOVICE");
+    }
+
+    // 🌟 3. ลอจิกการเปลี่ยนอาชีพ
+    public void changeJob(JobClass newJob) {
+        this.jobClass = newJob;
+        // ได้โบนัส Max HP/SP ทันทีที่เปลี่ยนอาชีพ
+        this.maxHp += newJob.getBonusHp();
+        this.maxSp += newJob.getBonusSp();
+        this.healFull(); // ฮีลเต็มให้เป็นของขวัญ
+        System.out.println("\n🎉 ยินดีด้วย! คุณเปลี่ยนอาชีพเป็น [" + newJob.getName() + "] แล้ว!");
+    }
+
+    @Override
+    public int getTotalStr() {
+        return super.getStr() + this.weaponStr + this.jobClass.getBonusStr();
+    }
+
+    @Override
+    public int getTotalAgi() {
+        return super.getAgi() + this.jobClass.getBonusAgi();
+    }
+
+    @Override
+    public int getTotalVit() {
+        return super.getVit() + this.jobClass.getBonusVit();
+    }
+
+    @Override
+    public int getTotalInt() {
+        return super.getIntStat() + this.jobClass.getBonusInt();
+    }
+
+    @Override
+    public int getTotalDex() {
+        return super.getDex() + this.jobClass.getBonusDex();
+    }
+
+    @Override
+    public int getTotalLuk() {
+        return super.getLuk() + this.jobClass.getBonusLuk();
     }
 
     // 2. ปรับปรุงลอจิกรับ EXP เพื่อดักจับเลเวลตัน
@@ -70,12 +114,6 @@ public class Player extends Character {
 
         System.out.println("\n🎉 LEVEL UP! 🎉 ตอนนี้คุณเลเวล " + this.level + " แล้ว!");
         System.out.println("⭐ ได้รับ 5 Status Points! (ไปที่เมืองเพื่ออัปสเตตัส)");
-    }
-
-    // 🌟 การ Override เพื่อให้ Service ดึงค่า STR รวมไปคำนวณดาเมจได้เลย
-    @Override
-    public int getStr() {
-        return super.getStr() + this.weaponStr;
     }
 
     public void equipWeapon(String weaponName, int bonusStr) {

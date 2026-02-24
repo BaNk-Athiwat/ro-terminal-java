@@ -11,7 +11,7 @@ public abstract class Character {
     protected int level;
     protected int hp;
     protected int maxHp;
-    protected int str;
+    protected int str = 1;
     protected int agi = 1;
     protected int vit = 1;
     protected int intStat = 1; // ใช้คำว่า intStat เพราะ int เป็นคำสงวนใน Java
@@ -19,6 +19,30 @@ public abstract class Character {
     protected int luk = 1;
     protected int sp;
     protected int maxSp;
+
+    public int getTotalStr() {
+        return this.str;
+    }
+
+    public int getTotalAgi() {
+        return this.agi;
+    }
+
+    public int getTotalVit() {
+        return this.vit;
+    }
+
+    public int getTotalInt() {
+        return this.intStat;
+    }
+
+    public int getTotalDex() {
+        return this.dex;
+    }
+
+    public int getTotalLuk() {
+        return this.luk;
+    }
 
     public Character(String name, int level, int maxHp, int str) {
         this.name = name;

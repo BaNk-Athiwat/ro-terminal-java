@@ -22,12 +22,13 @@ public class StatusState implements GameState {
         System.out.println("\n======================================");
         System.out.println("📊 STATUS MENU - แต้มที่เหลือ: " + player.getStatusPoint());
         System.out.println("======================================");
-        System.out.println("[1] STR : " + player.getStr() + " \t(พลังโจมตีกายภาพ)");
-        System.out.println("[2] AGI : " + player.getAgi() + " \t(ความเร็ว / หลบหลีก)");
-        System.out.println("[3] VIT : " + player.getVit() + " \t(พลังชีวิต / ป้องกัน)");
-        System.out.println("[4] INT : " + player.getIntStat() + " \t(พลังเวทย์ / SP)");
-        System.out.println("[5] DEX : " + player.getDex() + " \t(ความแม่นยำ)");
-        System.out.println("[6] LUK : " + player.getLuk() + " \t(คริติคอล / โชค)");
+        System.out.println("[1] STR : " + player.getStr() + " + (" + (player.getTotalStr() - player.getStr()) + ")");
+        System.out.println("[2] AGI : " + player.getAgi() + " + (" + (player.getTotalAgi() - player.getAgi()) + ")");
+        System.out.println("[3] VIT : " + player.getVit() + " + (" + (player.getTotalVit() - player.getVit()) + ")");
+        System.out.println(
+                "[4] INT : " + player.getIntStat() + " + (" + (player.getTotalInt() - player.getIntStat()) + ")");
+        System.out.println("[5] DEX : " + player.getDex() + " + (" + (player.getTotalDex() - player.getDex()) + ")");
+        System.out.println("[6] LUK : " + player.getLuk() + " + (" + (player.getTotalLuk() - player.getLuk()) + ")");
         System.out.println("--------------------------------------");
         System.out.println("[0] 🔙 กลับเมือง Prontera");
 

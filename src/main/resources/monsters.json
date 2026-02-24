@@ -9,7 +9,7 @@
     "intStat": 1,
     "dex": 5,
     "luk": 5,
-    "dropExp": 10,
+    "dropExp": 3000,
     "dropItem": "Jellopy",
     "dropChance": 0.7
   },

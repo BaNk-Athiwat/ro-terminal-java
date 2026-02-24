@@ -22,8 +22,7 @@ public class TownState implements GameState {
     public void render() {
         System.out.println("\n======================================");
         System.out.println("🏰 ยินดีต้อนรับสู่เมือง Prontera 🏰");
-        // อัปเดตบรรทัดนี้ให้โชว์ STR จากอาวุธด้วย
-        System.out.println("ผู้เล่น: " + player.getName() +
+        System.out.println(player.getJobClass().getName() + ": " + player.getName() +
                 " | LV: " + player.getLevel() + " (" + player.getExp() + "/" + player.getMaxExp()
                 + ") | Zeny: "
                 + player.getZeny() + "z");
@@ -34,10 +33,10 @@ public class TownState implements GameState {
         System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field (World Map)");
         System.out.println("[3] 🎒 เปิดกระเป๋า (Inventory)");
         System.out.println("[4] 🏪 ไปร้านค้า (Item Shop)");
-        System.out.println("[5] 📊 อัปสเตตัส (Status Menu) [แต้มคงเหลือ: " + player.getStatusPoint() + "]"); // 🌟
-                                                                                                             // เพิ่มเมนูนี้
-        System.out.println("[6] ❌ ออกจากเกม");
-        System.out.print("เลือกคำสั่งของคุณ (1-6): ");
+        System.out.println("[5] 📊 อัปสเตตัส (Status Menu) [แต้มคงเหลือ: " + player.getStatusPoint() + "]");
+        System.out.println("[6] 🏛️ สมาคมเปลี่ยนอาชีพ (ต้องการ LV 10)");
+        System.out.println("[7] ❌ ออกจากเกม");
+        System.out.print("เลือกคำสั่งของคุณ (1-7): ");
     }
 
     @Override
@@ -75,6 +74,10 @@ public class TownState implements GameState {
                 manager.changeState(new StatusState(manager)); // 🌟 สลับไปหน้า Status
                 break;
             case "6":
+                System.out.println("\nเดินเข้าสมาคมเปลี่ยนอาชีพ...");
+                manager.changeState(new JobChangeState(manager));
+                break;
+            case "7":
                 System.out.println("\n[Kafra]: ไว้พบกันใหม่นะคะ!");
                 manager.quitGame();
                 break;
