@@ -8,6 +8,12 @@
     "price": 50,
     "effectValue": 50
   },
+  {
+    "name": "Blue Potion",
+    "type": "CONSUMABLE",
+    "price": 100,
+    "effectValue": 30
+  },
   { "name": "Knife", "type": "WEAPON", "price": 150, "effectValue": 10 },
   { "name": "Sword", "type": "WEAPON", "price": 500, "effectValue": 30 }
 ]

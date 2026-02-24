@@ -69,6 +69,9 @@ public class StatusState implements GameState {
                 break;
             case "4":
                 player.setIntStat(player.getIntStat() + 1);
+                // 🌟 อัป 1 INT จะได้ Max SP เพิ่ม 5 หน่วยทันที
+                player.setMaxSp(player.getMaxSp() + 5);
+                player.setSp(player.getSp() + 5);
                 break;
             case "5":
                 player.setDex(player.getDex() + 1);

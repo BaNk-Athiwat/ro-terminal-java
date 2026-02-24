@@ -17,6 +17,8 @@ public abstract class Character {
     protected int intStat = 1; // ใช้คำว่า intStat เพราะ int เป็นคำสงวนใน Java
     protected int dex = 1;
     protected int luk = 1;
+    protected int sp;
+    protected int maxSp;
 
     public Character(String name, int level, int maxHp, int str) {
         this.name = name;
@@ -37,11 +39,27 @@ public abstract class Character {
 
     public void healFull() {
         this.hp = this.maxHp;
+        this.sp = this.maxSp;
     }
 
     public void heal(int amount) {
         // ใช้ Math.min เพื่อป้องกันไม่ให้เลือดทะลุหลอด (Max HP)
         this.hp = Math.min(this.maxHp, this.hp + amount);
         System.out.println("💚 ฟื้นฟู HP " + amount + " หน่วย! (HP: " + this.hp + "/" + this.maxHp + ")");
+    }
+
+    // 🌟 เพิ่มเมธอดสำหรับลด SP เวลาใช้สกิล (ส่งกลับเป็น true ถ้า SP พอ)
+    public boolean consumeSp(int amount) {
+        if (this.sp >= amount) {
+            this.sp -= amount;
+            return true;
+        }
+        return false;
+    }
+
+    // 🌟 เพิ่มเมธอดสำหรับฟื้นฟู SP (เช่น ตอนกิน Blue Potion)
+    public void healSp(int amount) {
+        this.sp = Math.min(this.maxSp, this.sp + amount);
+        System.out.println("💙 ฟื้นฟู SP " + amount + " หน่วย! (SP: " + this.sp + "/" + this.maxSp + ")");
     }
 }

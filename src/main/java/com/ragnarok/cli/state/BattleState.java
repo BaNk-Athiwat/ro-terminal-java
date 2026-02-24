@@ -30,15 +30,20 @@ public class BattleState implements GameState {
     @Override
     public void render() {
         System.out.println("\n--- ⚔️ BATTLE PHASE ⚔️ ---");
-        System.out.println("🧑 " + player.getName() + " | HP: " + player.getHp() + "/" + player.getMaxHp());
+        System.out.println("🧑 " + player.getName() + " | HP: " + player.getHp() + "/" + player.getMaxHp() + " | SP: "
+                + player.getSp() + "/" + player.getMaxSp());
         System.out.println("👾 " + monster.getName() + " | HP: " + monster.getHp() + "/" + monster.getMaxHp());
         System.out.println("--------------------------");
         System.out.println("[1] 🗡️ โจมตี (Attack)");
         System.out.println("[2] 🏃 หนี (Flee)");
 
-        // 🌟 เพิ่มการเช็กจำนวน Red Potion เพื่อโชว์ให้ผู้เล่นเห็น
-        int potionCount = player.getInventory().getOrDefault("Red Potion", 0);
-        System.out.println("[3] 🧪 ใช้ Red Potion (มี: " + potionCount + " ขวด) - ฟื้นฟู 50 HP");
+        int redPotionCount = player.getInventory().getOrDefault("Red Potion", 0);
+        int bluePotionCount = player.getInventory().getOrDefault("Blue Potion", 0);
+
+        System.out.println("[3] 🧪 ใช้ Red Potion (มี: " + redPotionCount + " ขวด)");
+        // 🌟 เพิ่มปุ่มใหม่ 2 ปุ่ม
+        System.out.println("[4] 💙 ใช้ Blue Potion (มี: " + bluePotionCount + " ขวด) - ฟื้นฟู 30 SP");
+        System.out.println("[5] 💥 ใช้สกิล Bash (ใช้ 10 SP) - ดาเมจรุนแรงและแม่นยำ 100%");
         System.out.print("เลือกการกระทำ: ");
     }
 

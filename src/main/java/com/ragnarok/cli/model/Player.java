@@ -25,10 +25,10 @@ public class Player extends Character {
         this.zeny = 0;
         this.inventory = new HashMap<>(); // เริ่มต้นกระเป๋าว่างเปล่า
         this.statusPoint = 0; // เริ่มต้นมี 0 แต้ม
-
-        // อาวุธเริ่มต้น
         this.equippedWeapon = "มือเปล่า";
         this.weaponStr = 0;
+        this.maxSp = 30 + (this.intStat * 5);
+        this.sp = this.maxSp;
     }
 
     // 2. ปรับปรุงลอจิกรับ EXP เพื่อดักจับเลเวลตัน
@@ -64,7 +64,9 @@ public class Player extends Character {
 
         // ให้เลือดพื้นฐานเพิ่มนิดหน่อยตอนเลเวลอัป (ส่วนที่เหลือไปอัป VIT เอาเอง)
         this.maxHp += 10;
+        this.maxSp += 5;
         this.hp = this.maxHp;
+        this.sp = this.maxSp;
 
         System.out.println("\n🎉 LEVEL UP! 🎉 ตอนนี้คุณเลเวล " + this.level + " แล้ว!");
         System.out.println("⭐ ได้รับ 5 Status Points! (ไปที่เมืองเพื่ออัปสเตตัส)");

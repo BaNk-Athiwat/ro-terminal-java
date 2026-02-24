@@ -50,4 +50,22 @@ public class CombatService {
         // --- 5. สร้างความเสียหาย ---
         defender.takeDamage(finalDamage);
     }
+
+    public void executeSkill(Character attacker, Character defender, String skillName) {
+        if (skillName.equals("Bash")) {
+            System.out.println("\n💥 [" + attacker.getName() + "] รวบรวมพลังและใช้สกิล [Bash] อย่างรุนแรง!");
+
+            // Bash: โจมตีแม่นยำ 100% (ไม่มีโอกาส MISS) และดาเมจ x1.5 ของ Max Damage
+            int maxDamage = Math.max(2, attacker.getStr() + (attacker.getStr() / 2));
+            int rawDamage = (int) (maxDamage * 1.5);
+
+            // เจาะเกราะ (หักลบพลังป้องกันศัตรูน้อยลง)
+            int defense = defender.getVit() / 4;
+            int finalDamage = Math.max(1, rawDamage - defense);
+
+            System.out.println("🗡️ Bash เข้าเป้าอย่างจัง! ทำดาเมจ [" + finalDamage + "] หน่วย!");
+            defender.takeDamage(finalDamage);
+        }
+        // อนาคตสามารถใช้ else if (skillName.equals("Firebolt")) มาต่อตรงนี้ได้เลยครับ!
+    }
 }

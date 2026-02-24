@@ -27,7 +27,8 @@ public class TownState implements GameState {
                 " | LV: " + player.getLevel() + " (" + player.getExp() + "/" + player.getMaxExp()
                 + ") | Zeny: "
                 + player.getZeny() + "z");
-        System.out.println("HP: " + player.getHp() + "/" + player.getMaxHp());
+        System.out.println("HP: " + player.getHp() + "/" + player.getMaxHp() + " | SP: " + player.getSp() + "/"
+                + player.getMaxSp());
         System.out.println("======================================");
         System.out.println("[1] 🛏️ ไปคุยกับ Kafra (ฟื้นฟู HP)");
         System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field (World Map)");
