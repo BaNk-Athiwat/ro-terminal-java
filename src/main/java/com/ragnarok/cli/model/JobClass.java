@@ -14,4 +14,9 @@ public class JobClass {
     private int bonusLuk;
     private int bonusHp;
     private int bonusSp;
+
+    // 🌟 สิ่งที่เพิ่มเข้ามา: ตัวแปรสำหรับผูกสกิล
+    private String skillName;
+    private int skillSpCost;
+    private String skillDesc;
 }

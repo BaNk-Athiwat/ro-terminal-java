@@ -52,20 +52,58 @@ public class CombatService {
     }
 
     public void executeSkill(Character attacker, Character defender, String skillName) {
-        if (skillName.equals("Bash")) {
-            System.out.println("\n💥 [" + attacker.getName() + "] รวบรวมพลังและใช้สกิล [Bash] อย่างรุนแรง!");
+        System.out.println("\n💥 [" + attacker.getName() + "] ใช้สกิล [" + skillName + "]!");
 
-            // Bash: โจมตีแม่นยำ 100% (ไม่มีโอกาส MISS) และดาเมจ x1.5 ของ Max Damage
-            int maxDamage = Math.max(2, attacker.getTotalStr() + (attacker.getTotalStr() / 2));
-            int rawDamage = (int) (maxDamage * 1.5);
+        int finalDamage = 0;
+        boolean isHeal = false;
 
-            // เจาะเกราะ (หักลบพลังป้องกันศัตรูน้อยลง)
-            int defense = defender.getTotalVit() / 4;
-            int finalDamage = Math.max(1, rawDamage - defense);
+        switch (skillName) {
+            case "First Aid": // Novice
+                attacker.heal(20);
+                isHeal = true;
+                break;
 
-            System.out.println("🗡️ Bash เข้าเป้าอย่างจัง! ทำดาเมจ [" + finalDamage + "] หน่วย!");
+            case "Bash": // Swordman (อิง STR)
+                int bashMax = Math.max(2, attacker.getTotalStr() + (attacker.getTotalStr() / 2));
+                finalDamage = Math.max(1, (int) (bashMax * 1.5) - (defender.getTotalVit() / 4));
+                break;
+
+            case "Firebolt": // Mage (อิง INT ล้วน ทะลุเกราะ 100%)
+                finalDamage = Math.max(10, attacker.getTotalInt() * 3);
+                System.out.println("🔥 ลูกไฟเวทมนตร์พุ่งทะลวงเป้าหมาย!");
+                break;
+
+            case "Envenom": // Thief (STR + DEX)
+                int envMax = Math.max(2, attacker.getTotalStr() + attacker.getTotalDex());
+                finalDamage = Math.max(1, envMax - (defender.getTotalVit() / 3));
+                System.out.println("☠️ มีดอาบพิษทิ่มแทงศัตรูอย่างแม่นยำ!");
+                break;
+
+            case "Double Strafe": // Archer (อิง DEX ทำดาเมจ x2)
+                int arrowDmg = Math.max(2, attacker.getTotalDex() * 2) - (defender.getTotalVit() / 2);
+                finalDamage = Math.max(1, arrowDmg) * 2;
+                System.out.println("🏹 ศรคู่พุ่งเจาะทะลวงเป้าหมาย 2 ฮิตติด!");
+                break;
+
+            case "Holy Light": // Acolyte (อิง INT + DEX)
+                finalDamage = Math.max(5, (attacker.getTotalInt() * 2) + attacker.getTotalDex());
+                System.out.println("✨ แสงศักดิ์สิทธิ์ชำระล้างศัตรู!");
+                break;
+
+            case "Mammonite": // Merchant (อิง STR รุนแรง x2)
+                int mamMax = Math.max(2, attacker.getTotalStr() * 2);
+                finalDamage = Math.max(1, mamMax - (defender.getTotalVit() / 2));
+                System.out.println("💰 ฟาดด้วยถุงเงินอย่างรุนแรง!!");
+                break;
+
+            default:
+                finalDamage = attacker.getTotalStr();
+        }
+
+        // ถ้าไม่ใช่สกิลฮีล ให้แสดงดาเมจและลดเลือดศัตรู
+        if (!isHeal) {
+            System.out.println("💥 สกิลเข้าเป้าอย่างจัง! ทำดาเมจ [" + finalDamage + "] หน่วย!");
             defender.takeDamage(finalDamage);
         }
-        // อนาคตสามารถใช้ else if (skillName.equals("Firebolt")) มาต่อตรงนี้ได้เลยครับ!
     }
 }

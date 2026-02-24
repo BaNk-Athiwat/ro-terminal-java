@@ -9,7 +9,10 @@
     "bonusDex": 0,
     "bonusLuk": 0,
     "bonusHp": 0,
-    "bonusSp": 0
+    "bonusSp": 0,
+    "skillName": "First Aid",
+    "skillSpCost": 5,
+    "skillDesc": "ปฐมพยาบาลเบื้องต้น ฟื้นฟู HP 20 หน่วย"
   },
   {
     "id": "SWORDMAN",
@@ -21,19 +24,10 @@
     "bonusDex": 3,
     "bonusLuk": 0,
     "bonusHp": 200,
-    "bonusSp": 20
-  },
-  {
-    "id": "THIEF",
-    "name": "Thief",
-    "bonusStr": 4,
-    "bonusAgi": 5,
-    "bonusVit": 2,
-    "bonusInt": 0,
-    "bonusDex": 4,
-    "bonusLuk": 3,
-    "bonusHp": 100,
-    "bonusSp": 30
+    "bonusSp": 20,
+    "skillName": "Bash",
+    "skillSpCost": 10,
+    "skillDesc": "ดาเมจ x1.5 ทะลุเกราะบางส่วนและแม่นยำ 100%"
   },
   {
     "id": "MAGE",
@@ -45,6 +39,69 @@
     "bonusDex": 4,
     "bonusLuk": 0,
     "bonusHp": 50,
-    "bonusSp": 100
+    "bonusSp": 100,
+    "skillName": "Firebolt",
+    "skillSpCost": 15,
+    "skillDesc": "เวทมนตร์ไฟโจมตีรุนแรงตามค่า INT เจาะเกราะ 100%"
+  },
+  {
+    "id": "THIEF",
+    "name": "Thief",
+    "bonusStr": 4,
+    "bonusAgi": 5,
+    "bonusVit": 2,
+    "bonusInt": 0,
+    "bonusDex": 4,
+    "bonusLuk": 3,
+    "bonusHp": 100,
+    "bonusSp": 30,
+    "skillName": "Envenom",
+    "skillSpCost": 12,
+    "skillDesc": "โจมตีด้วยพิษ รุนแรงและเข้าเป้าแน่นอน"
+  },
+  {
+    "id": "ARCHER",
+    "name": "Archer",
+    "bonusStr": 1,
+    "bonusAgi": 4,
+    "bonusVit": 1,
+    "bonusInt": 2,
+    "bonusDex": 6,
+    "bonusLuk": 2,
+    "bonusHp": 80,
+    "bonusSp": 40,
+    "skillName": "Double Strafe",
+    "skillSpCost": 12,
+    "skillDesc": "ยิงศรคู่ ทำดาเมจ 2 ฮิตติดกัน รุนแรงตาม DEX"
+  },
+  {
+    "id": "ACOLYTE",
+    "name": "Acolyte",
+    "bonusStr": 2,
+    "bonusAgi": 1,
+    "bonusVit": 2,
+    "bonusInt": 5,
+    "bonusDex": 3,
+    "bonusLuk": 2,
+    "bonusHp": 120,
+    "bonusSp": 80,
+    "skillName": "Holy Light",
+    "skillSpCost": 10,
+    "skillDesc": "แสงศักดิ์สิทธิ์ ดาเมจผสมเวทและกายภาพ (INT+DEX)"
+  },
+  {
+    "id": "MERCHANT",
+    "name": "Merchant",
+    "bonusStr": 4,
+    "bonusAgi": 2,
+    "bonusVit": 4,
+    "bonusInt": 1,
+    "bonusDex": 3,
+    "bonusLuk": 3,
+    "bonusHp": 150,
+    "bonusSp": 30,
+    "skillName": "Mammonite",
+    "skillSpCost": 15,
+    "skillDesc": "ฟาดด้วยถุงเงิน! ดาเมจ x2 (ชั่วคราว: ยังไม่เสีย Zeny)"
   }
 ]
