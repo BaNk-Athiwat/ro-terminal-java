@@ -1,6 +1,9 @@
 // Character.java (Base Class)
 package com.ragnarok.cli.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -8,6 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public abstract class Character {
     protected String name;
     protected int level;
@@ -22,26 +26,32 @@ public abstract class Character {
     protected int sp;
     protected int maxSp;
 
+    @JsonIgnore
     public int getTotalStr() {
         return this.str;
     }
 
+    @JsonIgnore
     public int getTotalAgi() {
         return this.agi;
     }
 
+    @JsonIgnore
     public int getTotalVit() {
         return this.vit;
     }
 
+    @JsonIgnore
     public int getTotalInt() {
         return this.intStat;
     }
 
+    @JsonIgnore
     public int getTotalDex() {
         return this.dex;
     }
 
+    @JsonIgnore
     public int getTotalLuk() {
         return this.luk;
     }

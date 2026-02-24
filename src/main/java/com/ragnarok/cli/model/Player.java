@@ -3,6 +3,8 @@ package com.ragnarok.cli.model;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.ragnarok.cli.factory.JobFactory;
 
 import lombok.Getter;
@@ -12,6 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Player extends Character {
     private int exp;
     private int maxExp;
@@ -47,31 +50,37 @@ public class Player extends Character {
         System.out.println("\n🎉 ยินดีด้วย! คุณเปลี่ยนอาชีพเป็น [" + newJob.getName() + "] แล้ว!");
     }
 
+    @JsonIgnore
     @Override
     public int getTotalStr() {
         return super.getStr() + this.weaponStr + this.jobClass.getBonusStr();
     }
 
+    @JsonIgnore
     @Override
     public int getTotalAgi() {
         return super.getAgi() + this.jobClass.getBonusAgi();
     }
 
+    @JsonIgnore
     @Override
     public int getTotalVit() {
         return super.getVit() + this.jobClass.getBonusVit();
     }
 
+    @JsonIgnore
     @Override
     public int getTotalInt() {
         return super.getIntStat() + this.jobClass.getBonusInt();
     }
 
+    @JsonIgnore
     @Override
     public int getTotalDex() {
         return super.getDex() + this.jobClass.getBonusDex();
     }
 
+    @JsonIgnore
     @Override
     public int getTotalLuk() {
         return super.getLuk() + this.jobClass.getBonusLuk();

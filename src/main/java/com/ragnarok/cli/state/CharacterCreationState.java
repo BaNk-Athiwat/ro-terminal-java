@@ -9,12 +9,10 @@ import java.util.Scanner;
 public class CharacterCreationState implements GameState {
     private final GameManager manager;
     private final Scanner scanner;
-    private String playerName;
 
     public CharacterCreationState(GameManager manager) {
         this.manager = manager;
         this.scanner = new Scanner(System.in);
-        this.playerName = "";
     }
 
     @Override
@@ -22,30 +20,29 @@ public class CharacterCreationState implements GameState {
         System.out.println("\n======================================");
         System.out.println("🌟 สร้างตัวละครใหม่ (Character Creation) 🌟");
         System.out.println("======================================");
-        System.out.print("กรุณาตั้งชื่อตัวละครของคุณ (Novice): ");
+        System.out.print("โปรดตั้งชื่อนักผจญภัยของคุณ (หรือกด Enter เพื่อใช้ชื่อ Noob): ");
     }
 
     @Override
     public void handleInput() {
-        playerName = scanner.nextLine().trim(); // .trim() เพื่อตัดช่องว่างหน้า-หลังทิ้ง
+        String name = scanner.nextLine();
+
+        // ถ้าผู้เล่นไม่ยอมพิมพ์ชื่อ ให้ใช้ชื่อเริ่มต้น
+        if (name.trim().isEmpty()) {
+            name = "Noob";
+        }
+
+        System.out.println("\nยินดีต้อนรับสู่โลก Rune Midgard, [" + name + "]!");
+
+        // 🌟 สร้าง Player ใหม่ และบันทึกลง Context
+        Player newPlayer = new Player(name);
+        GameContext.getInstance().setCurrentPlayer(newPlayer);
+
+        // 🌟 ส่งผู้เล่นเข้าสู่เมือง Prontera
+        manager.changeState(new TownState(manager));
     }
 
     @Override
     public void update() {
-        if (playerName.isEmpty()) {
-            System.out.println("⚠️ ชื่อตัวละครไม่สามารถเว้นว่างได้ กรุณาลองใหม่");
-            return; // หยุดการทำงานรอบนี้ เพื่อให้ลูปวนกลับไป render() ใหม่
-        }
-
-        // 1. สร้างตัวละครใหม่
-        Player newPlayer = new Player(playerName);
-
-        // 2. เก็บเข้า Context (Global State)
-        GameContext.getInstance().setCurrentPlayer(newPlayer);
-
-        System.out.println("\nยินดีต้อนรับนักผจญภัย [" + playerName + "] เข้าสู่โลก Rune Midgard!");
-
-        // 3. เปลี่ยน State ไปหน้าเมือง Prontera
-        manager.changeState(new TownState(manager));
     }
 }
