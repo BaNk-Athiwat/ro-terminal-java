@@ -3,6 +3,7 @@ package com.ragnarok.cli.state;
 import com.ragnarok.cli.engine.GameContext;
 import com.ragnarok.cli.engine.GameManager;
 import com.ragnarok.cli.model.Player;
+import com.ragnarok.cli.service.SaveLoadService;
 
 import java.util.Scanner;
 
@@ -35,8 +36,9 @@ public class TownState implements GameState {
         System.out.println("[4] 🏪 ไปร้านค้า (Item Shop)");
         System.out.println("[5] 📊 อัปสเตตัส (Status Menu) [แต้มคงเหลือ: " + player.getStatusPoint() + "]");
         System.out.println("[6] 🏛️ สมาคมเปลี่ยนอาชีพ (ต้องการ LV 10)");
-        System.out.println("[7] ❌ ออกจากเกม");
-        System.out.print("เลือกคำสั่งของคุณ (1-7): ");
+        System.out.println("[7] 💾 บันทึกเกม (Save Game)"); // 🌟 เพิ่มปุ่มเซฟ
+        System.out.println("[8] ❌ กลับสู่หน้าหลัก (Main Menu)"); // 🌟 เลื่อนปุ่มออก และเปลี่ยนเป็นกลับหน้าหลัก
+        System.out.print("เลือกคำสั่งของคุณ (1-8): ");
     }
 
     @Override
@@ -78,8 +80,11 @@ public class TownState implements GameState {
                 manager.changeState(new JobChangeState(manager));
                 break;
             case "7":
-                System.out.println("\n[Kafra]: ไว้พบกันใหม่นะคะ!");
-                manager.quitGame();
+                SaveLoadService.saveGame(player); // 🌟 สั่งเซฟเกม
+                break;
+            case "8":
+                System.out.println("\n[Kafra]: เดินทางกลับสู่หน้าหลัก...");
+                manager.changeState(new TitleState(manager)); // 🌟 สลับกลับไปหน้า Title แทนการปิดโปรแกรม
                 break;
             default:
                 System.out.println("\n⚠️ คำสั่งไม่ถูกต้อง กรุณาเลือก 1-5");

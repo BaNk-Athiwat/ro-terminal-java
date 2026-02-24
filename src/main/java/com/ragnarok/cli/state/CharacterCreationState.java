@@ -20,7 +20,7 @@ public class CharacterCreationState implements GameState {
     @Override
     public void render() {
         System.out.println("\n======================================");
-        System.out.println("       ✨ สร้างตัวละครใหม่ ✨       ");
+        System.out.println("🌟 สร้างตัวละครใหม่ (Character Creation) 🌟");
         System.out.println("======================================");
         System.out.print("กรุณาตั้งชื่อตัวละครของคุณ (Novice): ");
     }
@@ -32,8 +32,6 @@ public class CharacterCreationState implements GameState {
 
     @Override
     public void update() {
-        // Defensive Programming: ตรวจสอบว่าผู้เล่นไม่ได้พิมพ์แค่ช่องว่างหรือกด Enter
-        // ผ่านไปเฉยๆ
         if (playerName.isEmpty()) {
             System.out.println("⚠️ ชื่อตัวละครไม่สามารถเว้นว่างได้ กรุณาลองใหม่");
             return; // หยุดการทำงานรอบนี้ เพื่อให้ลูปวนกลับไป render() ใหม่

@@ -58,8 +58,8 @@ public class LoadingState implements GameState {
     @Override
     public void update() {
         if (isLoaded) {
-            // โหลดเสร็จแล้ว โยนไปหน้าสร้างตัวละคร
-            manager.changeState(new CharacterCreationState(manager));
+            // โหลดเสร็จแล้ว ให้เด้งไปหน้า TitleState (Main Menu)
+            manager.changeState(new TitleState(manager));
         }
     }
 }
