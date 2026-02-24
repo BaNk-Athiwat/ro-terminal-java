@@ -12,6 +12,11 @@ public abstract class Character {
     protected int hp;
     protected int maxHp;
     protected int str;
+    protected int agi = 1;
+    protected int vit = 1;
+    protected int intStat = 1; // ใช้คำว่า intStat เพราะ int เป็นคำสงวนใน Java
+    protected int dex = 1;
+    protected int luk = 1;
 
     public Character(String name, int level, int maxHp, int str) {
         this.name = name;

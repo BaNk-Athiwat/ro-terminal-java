@@ -33,14 +33,6 @@ public class MonsterFactory {
         }
     }
 
-    // ฟังก์ชันเดิม (ใช้ไปพลางๆ ก่อนจนกว่าระบบแผนที่จะเสร็จ)
-    public static Monster spawnRandomMonster() {
-        // แรนด้อมหยิบ Blueprint มา 1 ตัวจากที่มีทั้งหมด
-        Object[] keys = MONSTER_DATABASE.keySet().toArray();
-        String randomKey = (String) keys[rand.nextInt(keys.length)];
-        return createMonster(randomKey);
-    }
-
     // 🌟 พระเอกตัวจริง: สร้างมอนสเตอร์โดยอิงจากแผนที่ (เตรียมไว้ใช้สเต็ปหน้า)
     public static Monster spawnMonsterFromMap(GameMap map) {
         List<String> spawnList = map.getSpawnList();
@@ -53,6 +45,9 @@ public class MonsterFactory {
         MonsterData data = MONSTER_DATABASE.get(name);
         return new Monster(
                 data.getName(), data.getLevel(), data.getMaxHp(),
-                data.getStr(), data.getDropExp(), data.getDropItem(), data.getDropChance());
+                data.getStr(),
+                data.getAgi(), data.getVit(), data.getIntStat(), data.getDex(), data.getLuk(), // 🌟 ดึงข้อมูลจาก DTO
+                                                                                               // มาใส่
+                data.getDropExp(), data.getDropItem(), data.getDropChance());
     }
 }

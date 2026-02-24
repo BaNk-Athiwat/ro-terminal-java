@@ -1,23 +1,53 @@
 package com.ragnarok.cli.service;
 
 import com.ragnarok.cli.model.Character;
+import java.util.Random;
 
 public class CombatService {
+    private final Random rand = new Random();
 
     public void executeAttack(Character attacker, Character defender) {
-        // 1. คำนวณดาเมจ
-        int damage = attacker.getStr() * 2;
+        System.out.println("\n⚔️ [" + attacker.getName() + "] โจมตีใส่ [" + defender.getName() + "]!");
 
-        System.out.println(
-                "\n⚔️ [" + attacker.getName() + "] โจมตีใส่ [" + defender.getName() + "] โดนดาเมจ " + damage + "!");
+        // --- 1. ระบบแม่นยำและหลบหลีก (Hit & Flee) ---
+        // สูตรพื้นฐาน: โอกาสโดน 80% + (DEX โจมตี) - (AGI ป้องกัน)
+        int hitChance = 80 + attacker.getDex() - defender.getAgi();
+        hitChance = Math.max(5, Math.min(100, hitChance)); // บังคับให้โอกาสโดนอยู่ระหว่าง 5% ถึง 100%
 
-        // 2. หักเลือด
-        defender.takeDamage(damage);
-
-        // 3. รายงานผล (โชว์ HP ที่เหลือเฉพาะตอนที่ยังไม่ตาย)
-        if (!defender.isDead()) {
-            System.out.println(
-                    "❤️ HP [" + defender.getName() + "] เหลือ " + defender.getHp() + "/" + defender.getMaxHp());
+        int hitRoll = rand.nextInt(100) + 1; // ทอยเต๋า 1-100
+        if (hitRoll > hitChance) {
+            System.out.println("💨 MISS! [" + defender.getName() + "] อาศัยความไวหลบการโจมตีได้!");
+            return; // จบเทิร์นทันที ไม่เกิดดาเมจ
         }
+
+        // --- 2. ระบบคริติคอล (Critical) ---
+        // โอกาสคริติคอลพื้นฐาน 1% + (LUK / 3)
+        int critChance = 1 + (attacker.getLuk() / 3);
+        boolean isCrit = (rand.nextInt(100) + 1) <= critChance;
+
+        // --- 3. คำนวณพลังโจมตี (STR & DEX) ---
+        // ดาเมจแกว่งระหว่าง Min (ช่วยโดย DEX) ถึง Max (STR ล้วน)
+        int minDamage = Math.max(1, (attacker.getStr() / 2) + (attacker.getDex() / 4));
+        int maxDamage = Math.max(2, attacker.getStr() + (attacker.getStr() / 2));
+
+        // สุ่มดาเมจที่ทำได้ในรอบนี้
+        int rawDamage = minDamage + rand.nextInt(maxDamage - minDamage + 1);
+
+        // --- 4. คำนวณพลังป้องกัน (VIT) ---
+        int defense = defender.getVit() / 2;
+        int finalDamage;
+
+        if (isCrit) {
+            // ถ้าคริติคอล จะทะลุเกราะป้องกัน (ไม่หัก defense) และดาเมจ x2
+            finalDamage = rawDamage * 2;
+            System.out.println("💥 CRITICAL HIT!! ทะลวงจุดตาย! ทำดาเมจรุนแรงถึง [" + finalDamage + "] หน่วย!");
+        } else {
+            // โจมตีปกติ เอาดาเมจมาหักลบพลังป้องกัน
+            finalDamage = Math.max(1, rawDamage - defense); // การันตีดาเมจเข้าอย่างน้อย 1 เสมอ
+            System.out.println("🗡️ โจมตีเข้าเป้า! ทำดาเมจ [" + finalDamage + "] หน่วย!");
+        }
+
+        // --- 5. สร้างความเสียหาย ---
+        defender.takeDamage(finalDamage);
     }
 }

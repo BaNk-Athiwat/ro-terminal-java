@@ -16,6 +16,7 @@ public class Player extends Character {
     private Map<String, Integer> inventory;
     private String equippedWeapon;
     private int weaponStr;
+    private int statusPoint;
 
     public Player(String name) {
         super(name, 1, 150, 5);
@@ -23,6 +24,7 @@ public class Player extends Character {
         this.maxExp = 100;
         this.zeny = 0;
         this.inventory = new HashMap<>(); // เริ่มต้นกระเป๋าว่างเปล่า
+        this.statusPoint = 0; // เริ่มต้นมี 0 แต้ม
 
         // อาวุธเริ่มต้น
         this.equippedWeapon = "มือเปล่า";
@@ -53,15 +55,19 @@ public class Player extends Character {
     }
 
     private void levelUp() {
-        this.exp -= this.maxExp;
         this.level++;
-        this.maxExp = this.level * 100;
-        this.maxHp += 20;
-        this.hp = this.maxHp;
-        this.str += 2;
+        this.exp -= this.maxExp;
+        this.maxExp += 50;
 
-        System.out.println("\n🎉 LEVEL UP! [" + this.name + "] เลเวลอัปเป็น " + this.level + "!");
-        System.out.println("💪 STR เพิ่มเป็น " + this.str + " | ❤️ Max HP เพิ่มเป็น " + this.maxHp);
+        // 🌟 แทนที่จะบวก STR ตรงๆ เราจะแจก Status Point 5 แต้มต่อเลเวลแทน
+        this.statusPoint += 5;
+
+        // ให้เลือดพื้นฐานเพิ่มนิดหน่อยตอนเลเวลอัป (ส่วนที่เหลือไปอัป VIT เอาเอง)
+        this.maxHp += 10;
+        this.hp = this.maxHp;
+
+        System.out.println("\n🎉 LEVEL UP! 🎉 ตอนนี้คุณเลเวล " + this.level + " แล้ว!");
+        System.out.println("⭐ ได้รับ 5 Status Points! (ไปที่เมืองเพื่ออัปสเตตัส)");
     }
 
     // 🌟 การ Override เพื่อให้ Service ดึงค่า STR รวมไปคำนวณดาเมจได้เลย

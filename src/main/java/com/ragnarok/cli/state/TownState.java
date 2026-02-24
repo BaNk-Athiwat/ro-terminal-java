@@ -20,21 +20,23 @@ public class TownState implements GameState {
 
     @Override
     public void render() {
-        System.out.println("\n===========================================");
+        System.out.println("\n======================================");
         System.out.println("🏰 ยินดีต้อนรับสู่เมือง Prontera 🏰");
         // อัปเดตบรรทัดนี้ให้โชว์ STR จากอาวุธด้วย
         System.out.println("ผู้เล่น: " + player.getName() +
                 " | LV: " + player.getLevel() + " (" + player.getExp() + "/" + player.getMaxExp()
                 + ") | Zeny: "
-                + player.getZeny() + "z | STRรวม: " + player.getStr());
+                + player.getZeny() + "z");
         System.out.println("HP: " + player.getHp() + "/" + player.getMaxHp());
-        System.out.println("===========================================");
+        System.out.println("======================================");
         System.out.println("[1] 🛏️ ไปคุยกับ Kafra (ฟื้นฟู HP)");
-        System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field");
+        System.out.println("[2] ⚔️ ออกไปต่อสู้ที่ Field (World Map)");
         System.out.println("[3] 🎒 เปิดกระเป๋า (Inventory)");
-        System.out.println("[4] 🏪 ไปร้านค้า (Item Shop)"); // 🌟 เพิ่มเมนูร้านค้า
-        System.out.println("[5] ❌ ออกจากเกม");
-        System.out.print("เลือกคำสั่งของคุณ (1-5): ");
+        System.out.println("[4] 🏪 ไปร้านค้า (Item Shop)");
+        System.out.println("[5] 📊 อัปสเตตัส (Status Menu) [แต้มคงเหลือ: " + player.getStatusPoint() + "]"); // 🌟
+                                                                                                             // เพิ่มเมนูนี้
+        System.out.println("[6] ❌ ออกจากเกม");
+        System.out.print("เลือกคำสั่งของคุณ (1-6): ");
     }
 
     @Override
@@ -68,6 +70,10 @@ public class TownState implements GameState {
                 manager.changeState(new ShopState(manager)); // 🌟 สลับฉากไปร้านค้า
                 break;
             case "5":
+                System.out.println("\nเปิดหน้าจอ Status...");
+                manager.changeState(new StatusState(manager)); // 🌟 สลับไปหน้า Status
+                break;
+            case "6":
                 System.out.println("\n[Kafra]: ไว้พบกันใหม่นะคะ!");
                 manager.quitGame();
                 break;
