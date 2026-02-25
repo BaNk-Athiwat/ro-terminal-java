@@ -70,6 +70,9 @@ public abstract class Character {
     }
 
     public void takeDamage(int damage) {
+        if (damage < 0)
+            return;
+
         this.hp = Math.max(0, this.hp - damage);
     }
 
